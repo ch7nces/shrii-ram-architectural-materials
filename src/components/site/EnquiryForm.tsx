@@ -30,7 +30,14 @@ export function EnquiryForm({ kind, defaultProduct, dark = false }: { kind: Kind
     }
     setErrors({});
     setStatus("sending");
-    const { error } = await supabase.from("enquiries").insert(parsed.data);
+    const { error } = await supabase.from("enquiries").insert({
+      ...parsed.data,
+      product: parsed.data.product ?? null,
+      quantity: parsed.data.quantity ?? null,
+      location: parsed.data.location ?? null,
+      preferred_date: parsed.data.preferred_date ?? null,
+      message: parsed.data.message ?? null,
+    });
     if (error) { setStatus("error"); return; }
     setStatus("ok");
     e.currentTarget?.reset?.();
