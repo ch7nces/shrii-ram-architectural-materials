@@ -17,6 +17,8 @@ import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as WhyChooseUsRouteImport } from './routes/why-choose-us'
 import { Route as ProductsIndexRouteImport } from './routes/products.index'
 import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
+import { Route as TerracottaStudioIndexRouteImport } from './routes/terracotta-studio.index'
+import { Route as TerracottaStudioDesignRouteImport } from './routes/terracotta-studio.$design'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -58,6 +60,16 @@ const ProductsSlugRoute = ProductsSlugRouteImport.update({
   path: '/products/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TerracottaStudioIndexRoute = TerracottaStudioIndexRouteImport.update({
+  id: '/terracotta-studio/',
+  path: '/terracotta-studio/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TerracottaStudioDesignRoute = TerracottaStudioDesignRouteImport.update({
+  id: '/terracotta-studio/$design',
+  path: '/terracotta-studio/$design',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -67,7 +79,9 @@ export interface FileRoutesByFullPath {
   '/projects': typeof ProjectsRoute
   '/why-choose-us': typeof WhyChooseUsRoute
   '/products/$slug': typeof ProductsSlugRoute
+  '/terracotta-studio/$design': typeof TerracottaStudioDesignRoute
   '/products/': typeof ProductsIndexRoute
+  '/terracotta-studio/': typeof TerracottaStudioIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -77,7 +91,9 @@ export interface FileRoutesByTo {
   '/projects': typeof ProjectsRoute
   '/why-choose-us': typeof WhyChooseUsRoute
   '/products/$slug': typeof ProductsSlugRoute
+  '/terracotta-studio/$design': typeof TerracottaStudioDesignRoute
   '/products': typeof ProductsIndexRoute
+  '/terracotta-studio': typeof TerracottaStudioIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -88,7 +104,9 @@ export interface FileRoutesById {
   '/projects': typeof ProjectsRoute
   '/why-choose-us': typeof WhyChooseUsRoute
   '/products/$slug': typeof ProductsSlugRoute
+  '/terracotta-studio/$design': typeof TerracottaStudioDesignRoute
   '/products/': typeof ProductsIndexRoute
+  '/terracotta-studio/': typeof TerracottaStudioIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -100,7 +118,9 @@ export interface FileRouteTypes {
     | '/projects'
     | '/why-choose-us'
     | '/products/$slug'
+    | '/terracotta-studio/$design'
     | '/products/'
+    | '/terracotta-studio/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -110,7 +130,9 @@ export interface FileRouteTypes {
     | '/projects'
     | '/why-choose-us'
     | '/products/$slug'
+    | '/terracotta-studio/$design'
     | '/products'
+    | '/terracotta-studio'
   id:
     | '__root__'
     | '/'
@@ -120,7 +142,9 @@ export interface FileRouteTypes {
     | '/projects'
     | '/why-choose-us'
     | '/products/$slug'
+    | '/terracotta-studio/$design'
     | '/products/'
+    | '/terracotta-studio/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -131,7 +155,9 @@ export interface RootRouteChildren {
   ProjectsRoute: typeof ProjectsRoute
   WhyChooseUsRoute: typeof WhyChooseUsRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
+  TerracottaStudioDesignRoute: typeof TerracottaStudioDesignRoute
   ProductsIndexRoute: typeof ProductsIndexRoute
+  TerracottaStudioIndexRoute: typeof TerracottaStudioIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -192,6 +218,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terracotta-studio/': {
+      id: '/terracotta-studio/'
+      path: '/terracotta-studio'
+      fullPath: '/terracotta-studio/'
+      preLoaderRoute: typeof TerracottaStudioIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terracotta-studio/$design': {
+      id: '/terracotta-studio/$design'
+      path: '/terracotta-studio/$design'
+      fullPath: '/terracotta-studio/$design'
+      preLoaderRoute: typeof TerracottaStudioDesignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -203,7 +243,9 @@ const rootRouteChildren: RootRouteChildren = {
   ProjectsRoute: ProjectsRoute,
   WhyChooseUsRoute: WhyChooseUsRoute,
   ProductsSlugRoute: ProductsSlugRoute,
+  TerracottaStudioDesignRoute: TerracottaStudioDesignRoute,
   ProductsIndexRoute: ProductsIndexRoute,
+  TerracottaStudioIndexRoute: TerracottaStudioIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
