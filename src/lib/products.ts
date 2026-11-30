@@ -1,7 +1,6 @@
 import aac from "@/assets/aac_blocks.jpg.asset.json";
 import jali from "@/assets/terracotta_jali_stock.jpg.asset.json";
 import cladding from "@/assets/cladding_bricks.jpg.asset.json";
-import paver from "@/assets/paver_blocks_laid.jpg.asset.json";
 import red from "@/assets/red_bricks.jpg.asset.json";
 import flyash from "@/assets/fly_ash_bricks.jpg.asset.json";
 import cover from "@/assets/cover_blocks.jpg.asset.json";
@@ -9,7 +8,6 @@ import kavelu from "@/assets/roofing_tiles_kavelu.jpg.asset.json";
 import aggregates from "@/assets/aggregates.jpg.asset.json";
 import adhesive from "@/assets/construction_adhesives.jpg.asset.json";
 import jaliFacade from "@/assets/commercial_jali_facade.jpg.asset.json";
-import boundary from "@/assets/boundary_wall_landscape.jpg.asset.json";
 import hero from "@/assets/hero_facade.jpg.asset.json";
 
 export type Category = "Blocks & Bricks" | "Architectural" | "Landscaping" | "Roofing" | "Site Essentials";
@@ -22,6 +20,13 @@ export interface Product {
   description: string;
   applications: string[];
   images: { src: string; alt: string }[];
+  /** Availability wording shown on the card and page. Never a stock guarantee. */
+  availability: string;
+  /** Uncertain stock: shown with a "subject to confirmation" badge. */
+  confirmAvailability?: boolean;
+  /** Only verified variants from the business brief. */
+  variants?: { label: string; note?: string }[];
+  features: string[];
 }
 
 export const PRODUCTS: Product[] = [
@@ -34,6 +39,9 @@ export const PRODUCTS: Product[] = [
       "Autoclaved aerated concrete blocks are a popular choice for modern walling. Their light weight makes handling easier on site, and their even size supports neat, quick masonry for homes and commercial buildings.",
     applications: ["Internal and external walls", "Residential buildings", "Commercial and multi-storey projects", "Partition walls"],
     images: [{ src: aac.url, alt: "Stacked AAC blocks at a construction materials yard" }],
+    availability: "Available — sizes on request",
+    variants: [{ label: "4-inch AAC Blocks" }, { label: "6-inch AAC Blocks" }, { label: "8-inch AAC Blocks" }],
+    features: ["Light to handle and lift on site", "Even block size for neat masonry", "Suits homes and commercial buildings", "Choose thickness to match your wall"],
   },
   {
     slug: "terracotta-jali",
@@ -47,6 +55,8 @@ export const PRODUCTS: Product[] = [
       { src: jali.url, alt: "Ready stock of terracotta jali blocks at Shrii Ram Enterprisesz" },
       { src: jaliFacade.url, alt: "Terracotta jali screen on a building facade" },
     ],
+    availability: "Ready stock at our display yard — designs vary",
+    features: ["Natural ventilation and daylight", "Distinctive light-and-shadow patterns", "Warm, natural terracotta finish", "19 designs to explore in Terracotta Studio"],
   },
   {
     slug: "cladding-bricks",
@@ -60,6 +70,8 @@ export const PRODUCTS: Product[] = [
       { src: cladding.url, alt: "Wall finished with terracotta cladding bricks" },
       { src: hero.url, alt: "Residence facade with brick cladding and jali" },
     ],
+    availability: "Available — colours and patterns on request",
+    features: ["Exposed-brick look without full brick walls", "Suits exteriors and interior feature walls", "Warm, natural finish"],
   },
   {
     slug: "paver-blocks",
@@ -70,9 +82,15 @@ export const PRODUCTS: Product[] = [
       "Interlocking paver blocks create strong, attractive outdoor surfaces. Mix colours and patterns to define driveways, walkways and courtyards.",
     applications: ["Driveways and parking", "Walkways and footpaths", "Courtyards and gardens", "Society and campus roads"],
     images: [
-      { src: paver.url, alt: "Red, yellow and grey interlocking paver blocks laid in a pattern" },
-      { src: boundary.url, alt: "Garden path of paver blocks beside a brick boundary wall" },
+      { src: "/images/products/paver-blocks-hexagon-footpath.jpg", alt: "Grey and white hexagon paver blocks laid in bands on a shopfront footpath" },
+      { src: "/images/products/paver-blocks-cobble-pathway.jpg", alt: "Grey cobble-style paver blocks on a long garden pathway" },
+      { src: "/images/products/paver-blocks-stone-finish-courtyard.jpg", alt: "Light stone-finish paver slabs with black pebble strips in a home courtyard" },
+      { src: "/images/products/paver-blocks-textured-driveway.jpg", alt: "Textured light grey paver tiles with pebble bands in a house driveway" },
+      { src: "/images/products/paver-blocks-dark-parking-area.jpg", alt: "Dark grey rectangular paver blocks with white accents in a parking area" },
+      { src: "/images/products/paver-blocks-cobble-site-laying.jpg", alt: "Cobble paver blocks being laid at a residential site" },
     ],
+    availability: "Available — patterns and thickness on request",
+    features: ["Interlocking, durable outdoor surfaces", "Multiple shapes and colour combinations", "Suits driveways, walkways and parking"],
   },
   {
     slug: "red-bricks",
@@ -83,6 +101,9 @@ export const PRODUCTS: Product[] = [
       "Classic red clay bricks remain a dependable choice for load-bearing and boundary walls across residential and commercial construction.",
     applications: ["Load-bearing walls", "Boundary walls", "Residential construction", "Foundations and plinths"],
     images: [{ src: red.url, alt: "Stack of red clay bricks" }],
+    availability: "Availability subject to confirmation",
+    confirmAvailability: true,
+    features: ["Classic clay brick for strong walls", "Trusted for load-bearing and boundary work"],
   },
   {
     slug: "fly-ash-bricks",
@@ -93,6 +114,8 @@ export const PRODUCTS: Product[] = [
       "Fly ash bricks offer a uniform size and smooth finish, making them a practical, eco-conscious option for walls in all kinds of projects.",
     applications: ["Walls and partitions", "Residential buildings", "Industrial sheds", "Boundary walls"],
     images: [{ src: flyash.url, alt: "Grey fly ash bricks stacked on pallets" }],
+    availability: "Available — confirm current stock with us",
+    features: ["Uniform size and smooth finish", "Eco-conscious walling option"],
   },
   {
     slug: "cover-blocks",
@@ -103,9 +126,11 @@ export const PRODUCTS: Product[] = [
       "Cover blocks hold steel reinforcement at the right distance from the formwork so concrete covers the steel properly in slabs, beams and columns.",
     applications: ["Roof slabs", "Beams and columns", "Footings", "RCC work of all sizes"],
     images: [{ src: cover.url, alt: "Concrete cover blocks placed on steel reinforcement" }],
+    availability: "Available — sizes and types on request",
+    features: ["Keeps reinforcement correctly spaced", "Used across slabs, beams and columns"],
   },
   {
-    slug: "roofing-tiles-kavelu",
+    slug: "roofing-tiles",
     name: "Roofing Tiles (Kavelu)",
     category: "Roofing",
     short: "Traditional clay roofing with natural cooling.",
@@ -113,6 +138,8 @@ export const PRODUCTS: Product[] = [
       "Kavelu clay roofing tiles bring a traditional look and natural comfort to sloped roofs, verandas and farmhouses.",
     applications: ["Sloped roofs", "Farmhouses and resorts", "Verandas and gazebos", "Heritage-style homes"],
     images: [{ src: kavelu.url, alt: "Terracotta kavelu roofing tiles on a sloped roof" }],
+    availability: "Available — confirm current stock with us",
+    features: ["Traditional clay roofing look", "Suits sloped roofs, verandas and farmhouses"],
   },
   {
     slug: "aggregates",
@@ -123,6 +150,8 @@ export const PRODUCTS: Product[] = [
       "Construction aggregates for concrete, plaster and base layers — supplied for both small home projects and bulk site requirements.",
     applications: ["Concrete mixes", "Road and paver base", "Plaster and masonry", "Foundation work"],
     images: [{ src: aggregates.url, alt: "Piles of crushed stone aggregates and sand" }],
+    availability: "Available — material types on request",
+    features: ["For concrete, plaster and base layers", "Small and bulk quantities"],
   },
   {
     slug: "construction-adhesives",
@@ -133,10 +162,15 @@ export const PRODUCTS: Product[] = [
       "Adhesives for fixing blocks, tiles and cladding, helping your team achieve cleaner joints and dependable bonding.",
     applications: ["AAC block jointing", "Tile fixing", "Cladding installation", "Repair work"],
     images: [{ src: adhesive.url, alt: "Trowel applying construction adhesive" }],
+    availability: "Available — product types on request",
+    features: ["For blocks, tiles and cladding", "Cleaner joints and dependable bonding"],
   },
 ];
 
 export const CATEGORIES: Category[] = ["Blocks & Bricks", "Architectural", "Landscaping", "Roofing", "Site Essentials"];
+
+/** Old URLs that must keep working. */
+export const LEGACY_SLUGS: Record<string, string> = { "roofing-tiles-kavelu": "roofing-tiles" };
 
 export function getProduct(slug: string) {
   return PRODUCTS.find((p) => p.slug === slug);
