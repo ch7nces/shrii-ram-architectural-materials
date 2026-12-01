@@ -46,7 +46,7 @@ function Shell({ title, intro, children, result, summary, product }: { title: st
           <div className="mt-5 grid gap-2">
             <a href={waLink(`Hello SHRII RAM ENTERPRISESZ, please quote for ${product}.\n${summary}`)} target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-whatsapp px-4 py-3 font-semibold text-primary-foreground"><WhatsAppIcon className="size-4" /> Get quotation on WhatsApp</a>
-            <Link to="/get-quotation" search={{ product, qty: result ? String(result.totalPieces) : undefined }} className="border border-ink-foreground/30 px-4 py-3 text-center font-semibold">Request Best Price</Link>
+            <Link to="/contact" hash="quote" className="border border-ink-foreground/30 px-4 py-3 text-center font-semibold">Request Best Price</Link>
           </div>
         </div>
       </div>
