@@ -1,14 +1,14 @@
-import aac from "@/assets/aac_blocks.jpg.asset.json";
-import jali from "@/assets/terracotta_jali_stock.jpg.asset.json";
-import cladding from "@/assets/cladding_bricks.jpg.asset.json";
-import red from "@/assets/red_bricks.jpg.asset.json";
-import flyash from "@/assets/fly_ash_bricks.jpg.asset.json";
-import cover from "@/assets/cover_blocks.jpg.asset.json";
-import kavelu from "@/assets/roofing_tiles_kavelu.jpg.asset.json";
-import aggregates from "@/assets/aggregates.jpg.asset.json";
-import adhesive from "@/assets/construction_adhesives.jpg.asset.json";
-import jaliFacade from "@/assets/commercial_jali_facade.jpg.asset.json";
-import hero from "@/assets/hero_facade.jpg.asset.json";
+import { aacBlocks as aac } from "@/lib/images";
+import { terracottaJaliStock as jali } from "@/lib/images";
+import { claddingBricks as cladding } from "@/lib/images";
+import { redBricks as red } from "@/lib/images";
+import { flyAshBricks as flyash } from "@/lib/images";
+import { coverBlocks as cover } from "@/lib/images";
+import { roofingTilesKavelu as kavelu } from "@/lib/images";
+import { aggregates as aggregates } from "@/lib/images";
+import { constructionAdhesives as adhesive } from "@/lib/images";
+import { commercialJaliFacade as jaliFacade } from "@/lib/images";
+import { heroFacade as hero } from "@/lib/images";
 
 export type Category = "Blocks & Bricks" | "Architectural" | "Landscaping" | "Roofing" | "Site Essentials";
 
@@ -82,12 +82,12 @@ export const PRODUCTS: Product[] = [
       "Interlocking paver blocks create strong, attractive outdoor surfaces. Mix colours and patterns to define driveways, walkways and courtyards.",
     applications: ["Driveways and parking", "Walkways and footpaths", "Courtyards and gardens", "Society and campus roads"],
     images: [
-      { src: "/images/products/paver-blocks-hexagon-footpath.jpg", alt: "Grey and white hexagon paver blocks laid in bands on a shopfront footpath" },
-      { src: "/images/products/paver-blocks-cobble-pathway.jpg", alt: "Grey cobble-style paver blocks on a long garden pathway" },
-      { src: "/images/products/paver-blocks-stone-finish-courtyard.jpg", alt: "Light stone-finish paver slabs with black pebble strips in a home courtyard" },
-      { src: "/images/products/paver-blocks-textured-driveway.jpg", alt: "Textured light grey paver tiles with pebble bands in a house driveway" },
-      { src: "/images/products/paver-blocks-dark-parking-area.jpg", alt: "Dark grey rectangular paver blocks with white accents in a parking area" },
-      { src: "/images/products/paver-blocks-cobble-site-laying.jpg", alt: "Cobble paver blocks being laid at a residential site" },
+      { src: "/images/products/paver-blocks/paver-blocks-hexagon-footpath.jpg", alt: "Grey and white hexagon paver blocks laid in bands on a shopfront footpath" },
+      { src: "/images/products/paver-blocks/paver-blocks-cobble-pathway.jpg", alt: "Grey cobble-style paver blocks on a long garden pathway" },
+      { src: "/images/products/paver-blocks/paver-blocks-stone-finish-courtyard.jpg", alt: "Light stone-finish paver slabs with black pebble strips in a home courtyard" },
+      { src: "/images/products/paver-blocks/paver-blocks-textured-driveway.jpg", alt: "Textured light grey paver tiles with pebble bands in a house driveway" },
+      { src: "/images/products/paver-blocks/paver-blocks-dark-parking-area.jpg", alt: "Dark grey rectangular paver blocks with white accents in a parking area" },
+      { src: "/images/products/paver-blocks/paver-blocks-cobble-site-laying.jpg", alt: "Cobble paver blocks being laid at a residential site" },
     ],
     availability: "Available — patterns and thickness on request",
     features: ["Interlocking, durable outdoor surfaces", "Multiple shapes and colour combinations", "Suits driveways, walkways and parking"],

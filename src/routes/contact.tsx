@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MapPin, Navigation, Phone } from "lucide-react";
-import hero from "@/assets/red_bricks.jpg.asset.json";
+import { redBricks as hero } from "@/lib/images";
 import { SITE, WA, localBusinessJsonLd } from "@/lib/site";
 import { PageHero } from "@/components/site/PageHero";
 import { EnquiryForm } from "@/components/site/EnquiryForm";

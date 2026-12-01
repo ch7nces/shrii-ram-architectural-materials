@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
-import hero from "@/assets/aggregates.jpg.asset.json";
+import { aggregates as hero } from "@/lib/images";
 import { CATEGORIES, PRODUCTS } from "@/lib/products";
 import { PageHero } from "@/components/site/PageHero";
 import { ProductCard } from "@/components/site/ProductCard";

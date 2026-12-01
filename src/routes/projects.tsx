@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import hero from "@/assets/boundary_wall_landscape.jpg.asset.json";
+import { boundaryWallLandscape as hero } from "@/lib/images";
 import { PageHero } from "@/components/site/PageHero";
 import { Gallery } from "@/components/site/Gallery";
 import { APPLICATIONS, GALLERY } from "@/components/site/content";

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
-import hero from "@/assets/hero_facade.jpg.asset.json";
+import { heroFacade as hero } from "@/lib/images";
 import { WA } from "@/lib/site";
 import { Reveal } from "./Reveal";
 import { WhatsAppIcon } from "./WhatsAppIcon";

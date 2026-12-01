@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import hero from "@/assets/commercial_jali_facade.jpg.asset.json";
-import yard from "@/assets/yard_storefront.jpg.asset.json";
+import { commercialJaliFacade as hero } from "@/lib/images";
+import { yardStorefront as yard } from "@/lib/images";
 import { SITE } from "@/lib/site";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal, ImageReveal } from "@/components/site/Reveal";

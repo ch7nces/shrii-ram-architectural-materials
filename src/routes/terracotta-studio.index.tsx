@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
-import jali from "@/assets/terracotta_jali_stock.jpg.asset.json";
+import { terracottaJaliStock as jali } from "@/lib/images";
 import { JALI_APPLICATIONS, JALI_DESIGNS } from "@/lib/terracotta";
 import { PageHero } from "@/components/site/PageHero";
 import { Breadcrumbs } from "@/components/site/Breadcrumbs";

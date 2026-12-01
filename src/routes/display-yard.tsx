@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import hero from "@/assets/terracotta_jali_stock.jpg.asset.json";
+import { terracottaJaliStock as hero } from "@/lib/images";
 import { PageHero } from "@/components/site/PageHero";
 import { DisplayYard } from "@/components/site/Sections";
 import { FinalCta } from "@/components/site/FinalCta";

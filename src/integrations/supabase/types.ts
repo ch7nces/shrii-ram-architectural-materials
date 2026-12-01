@@ -16,40 +16,58 @@ export type Database = {
     Tables: {
       enquiries: {
         Row: {
+          business_name: string | null
           created_at: string
           enquiry_type: string
+          estimate_summary: string | null
           full_name: string
           id: string
           location: string | null
           message: string | null
           phone: string
           preferred_date: string | null
+          preferred_time: string | null
           product: string | null
           quantity: string | null
+          supply_type: string | null
+          unit: string | null
+          variant: string | null
         }
         Insert: {
+          business_name?: string | null
           created_at?: string
           enquiry_type: string
+          estimate_summary?: string | null
           full_name: string
           id?: string
           location?: string | null
           message?: string | null
           phone: string
           preferred_date?: string | null
+          preferred_time?: string | null
           product?: string | null
           quantity?: string | null
+          supply_type?: string | null
+          unit?: string | null
+          variant?: string | null
         }
         Update: {
+          business_name?: string | null
           created_at?: string
           enquiry_type?: string
+          estimate_summary?: string | null
           full_name?: string
           id?: string
           location?: string | null
           message?: string | null
           phone?: string
           preferred_date?: string | null
+          preferred_time?: string | null
           product?: string | null
           quantity?: string | null
+          supply_type?: string | null
+          unit?: string | null
+          variant?: string | null
         }
         Relationships: []
       }

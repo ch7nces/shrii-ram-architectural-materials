@@ -1,12 +1,12 @@
-import paver from "@/assets/paver_blocks_laid.jpg.asset.json";
-import jali from "@/assets/terracotta_jali_stock.jpg.asset.json";
-import yard from "@/assets/yard_storefront.jpg.asset.json";
-import hero from "@/assets/hero_facade.jpg.asset.json";
-import facade from "@/assets/commercial_jali_facade.jpg.asset.json";
-import boundary from "@/assets/boundary_wall_landscape.jpg.asset.json";
-import cladding from "@/assets/cladding_bricks.jpg.asset.json";
-import kavelu from "@/assets/roofing_tiles_kavelu.jpg.asset.json";
-import aac from "@/assets/aac_blocks.jpg.asset.json";
+import { paverBlocksLaid as paver } from "@/lib/images";
+import { terracottaJaliStock as jali } from "@/lib/images";
+import { yardStorefront as yard } from "@/lib/images";
+import { heroFacade as hero } from "@/lib/images";
+import { commercialJaliFacade as facade } from "@/lib/images";
+import { boundaryWallLandscape as boundary } from "@/lib/images";
+import { claddingBricks as cladding } from "@/lib/images";
+import { roofingTilesKavelu as kavelu } from "@/lib/images";
+import { aacBlocks as aac } from "@/lib/images";
 import type { GalleryItem } from "./Gallery";
 
 export const GALLERY: GalleryItem[] = [

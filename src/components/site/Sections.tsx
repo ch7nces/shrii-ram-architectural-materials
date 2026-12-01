@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Award, BadgeIndianRupee, Boxes, Hammer, Eye, Headset, MapPin, Navigation, MessageSquareQuote } from "lucide-react";
-import yard from "@/assets/yard_storefront.jpg.asset.json";
-import jali from "@/assets/terracotta_jali_stock.jpg.asset.json";
+import { yardStorefront as yard } from "@/lib/images";
+import { terracottaJaliStock as jali } from "@/lib/images";
 import { SITE, WA } from "@/lib/site";
 import { Counter } from "./Counter";
 import { EnquiryForm } from "./EnquiryForm";
